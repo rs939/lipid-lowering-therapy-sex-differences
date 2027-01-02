@@ -30,9 +30,35 @@ R code for a new-user cohort study of lipid-lowering therapy (LLT) in Swiss heal
 
 The individual-level claims data are not included and cannot be shared. Population statistics come from the Swiss Federal Statistical Office (STAT-TAB, px-x-0102010000_102).
 
+## Data preparation
+
+- Dispensing and insurance data are linked with a pseudonymised individual identifier.
+- Duplicate insurance records are removed. Consecutive records are combined into one continuous coverage period, and gaps of up to 31 days are bridged.
+- Individuals without insurance coverage on the index date are excluded.
+- Product strength is extracted from the product name, standardised and combined with the ATC code.
+- Before the main analysis, the script checks that the initial LLT is the same in the dispensing data and the cohort dataset, that strength and intensity are available for all statins, and that every individual has a valid reason for the end of insurance coverage.
+
+## Datasets created by the scripts
+
+| Dataset | One record per | Used for |
+|---|---|---|
+| `final_analysis_cohort` | Individual | Baseline characteristics and prescribing quality indicators |
+| `cleaned_final_c10_drugs_see` | LLT dispensing | Construction of treatment episodes |
+| `TEs3_episodes` | Treatment episode | Treatment changes, discontinuation and persistence (permissible gap of 60 days) |
+| `TEs3_episodes_90` | Treatment episode | Sensitivity analysis (permissible gap of 90 days) |
+
 ## Requirements
 
 R (developed with version 4.5.3) and the packages listed in `00_setup.R`.
+
+| Package | Version | Used for |
+|---|---|---|
+| dplyr, tidyr | 1.2.1, 1.3.2 | Linking and restructuring the data |
+| lubridate | 1.9.5 | Dates and insurance coverage periods |
+| stringr | 1.6.0 | Product names and strengths |
+| purrr | 1.2.2 | Repeated operations |
+| AdhereR | 0.8.3 | Treatment episodes |
+| survival | 3.8.6 | Cumulative incidence |
 
 ## Disclosure control
 
